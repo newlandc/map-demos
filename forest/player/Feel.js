@@ -1,0 +1,20 @@
+// Ported from mac/Sources/GeoCore/Feel.swift: every setting that decides how the map moves, in one place.
+export const Feel = {
+  flingWindow: 0.08, flingIdle: 0.06,
+  flingTau: 0.5, flingMax: 6000.0, flingStop: 4.0,
+  wheelStep: 1.18, trackpadNotchPerPoint: 0.1, fineZoom: 0.06, clickZoom: 2.0, keyZoom: 1.6, keyLevels: 0.5, keyLevelsLeast: 0.1,
+  maxNotches: 6.0,
+  globeFurthest: 0.36,
+  zoomOmega: 12.0,
+  glideMin: 0.45, glideMax: 1.4, glidePerTravel: 0.12,
+  doublePress: 0.6,
+  pastDeepest: 16.0,
+  wheelPause: 0.5,
+  panSettle: 0.3,
+  scrollSourceWait: 0.06, scrollSourceRecent: 0.25, mouseAxisDecide: 6.0, wheelSideways: 12.0,
+  easingShape: 2.0,
+  shotLength: 2.0, routeIntro: 2.0, routeOutro: 1.0, markerTransition: 0.6,
+  markerGrowFrom: 0.6,
+  tileFade: 0.4, reliefSettle: 0.15,
+  labelFadeIn: 0.20, labelFadeOut: 0.16,
+};

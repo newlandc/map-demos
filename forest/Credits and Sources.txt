@@ -1,0 +1,52 @@
+Credits and sources
+
+Made            25 Dec 2026 at 14:53 GMT
+Project         Forest area by country
+Output          Web map, 1080 × 1920
+Commercial use  This project is not marked for commercial use.
+
+Credit to show on screen
+© OpenStreetMap contributors · The World Bank: World Development Indicators (FAO) · Natural Earth
+
+Borders
+Follows who controls the land in most places, as of 2022. No point of view was chosen. Natural Earth and OpenStreetMap made this data. Map did not, and takes no position on any border.
+
+Sources, in the order they are drawn
+
+Land, coast, lakes, borders and regions
+  From            OpenStreetMap, https://www.openstreetmap.org/copyright
+  Dated           Data of 2026-11-04
+  Downloaded      Built into Map
+  Licence         ODbL, https://opendatacommons.org/licenses/odbl/1-0/
+  Commercial use  Allowed, with credit
+  Credit          © OpenStreetMap contributors
+  The Map Base, from OpenStreetMap’s land polygons, water and boundaries.
+
+Rivers, towns and names
+  From            Natural Earth, https://www.naturalearthdata.com
+  Dated           Date unknown
+  Downloaded      Built into Map
+  Licence         Public domain, https://www.naturalearthdata.com/about/terms-of-use/
+  Commercial use  Allowed
+  Credit          Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+
+Forest area, % of land, 2023
+  From            The World Bank: World Development Indicators (FAO) · Natural Earth
+  Dated           Date unknown
+  Downloaded      Not recorded
+  Licence         CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Commercial use  Allowed, with credit
+  Credit          The World Bank: World Development Indicators (FAO) · Natural Earth
+
+
+What to credit, and why
+
+Show each of these credits when you publish. If you can’t show one, hide that part of the map and export again.
+
+"© OpenStreetMap contributors"
+  Needed because the map shows land, coast, lakes and borders.
+  Where to show it: on the map, in the end credits, or in the video’s description. In the credits or description, add https://www.openstreetmap.org/copyright. If the map is a main part of the video, also show the credit in a corner of the map, for long enough to read.
+
+"The World Bank: World Development Indicators (FAO) · Natural Earth"
+  Needed because the data layer "Forest area, % of land, 2023" is shown.
+  Where to show it: in the video, on screen or in the end credits. If you can, name the licence in the description and link to it.

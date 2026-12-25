@@ -1,0 +1,111 @@
+{
+  "area" : {
+    "e" : 180,
+    "n" : 89.881936,
+    "s" : -24.431519,
+    "w" : -180
+  },
+  "caps" : "caps.jpg",
+  "content" : "sha256-3394c6fcebd4cd70",
+  "credits" : [
+    {
+      "licence" : "ODbL",
+      "licenceUrl" : "https://opendatacommons.org/licenses/odbl/1-0/",
+      "text" : "© OpenStreetMap contributors",
+      "url" : "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "licence" : "Public domain",
+      "licenceUrl" : "https://www.naturalearthdata.com/about/terms-of-use/",
+      "text" : "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.",
+      "url" : "https://www.naturalearthdata.com"
+    },
+    {
+      "licence" : "Public domain",
+      "licenceUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text" : "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Observing System Data and Information System (EOSDIS).",
+      "url" : "https://nasa-gibs.github.io/gibs-api-docs/"
+    },
+    {
+      "licence" : "Public domain",
+      "licenceUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text" : "NASA Blue Marble: Next Generation (Reto Stöckli, NASA Earth Observatory), via NASA GIBS",
+      "url" : "https://nasa-gibs.github.io/gibs-api-docs/"
+    },
+    {
+      "licence" : "Public domain",
+      "licenceUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text" : "NASA Worldview / GIBS: Terra and Aqua / MODIS combined value-added aerosol optical depth, 7 to 20 Dec 2026",
+      "url" : "https://nasa-gibs.github.io/gibs-api-docs/"
+    }
+  ],
+  "creditsFile" : "CREDITS.txt",
+  "date" : "14 December 2026",
+  "generator" : "Map",
+  "interactive" : true,
+  "look" : {
+    "glow" : [
+      0.435294,
+      0.705882,
+      1
+    ],
+    "ocean" : [
+      0.039216,
+      0.117647,
+      0.235294
+    ],
+    "paper" : [
+      0.137939,
+      0.172812,
+      0.104435
+    ],
+    "space" : [
+      0.007843,
+      0.015686,
+      0.039216
+    ]
+  },
+  "markers" : [
+
+  ],
+  "moment" : "2026-12-14T00:33Z",
+  "poster" : "poster.jpg",
+  "projection" : "globe",
+  "routes" : [
+
+  ],
+  "shots" : [
+    {
+      "easing" : {
+        "mode" : "inout",
+        "shape" : 1
+      },
+      "end" : 9.5,
+      "from" : {
+        "lat" : 52,
+        "lon" : -10,
+        "zoom" : 2.4259
+      },
+      "start" : 0,
+      "to" : {
+        "lat" : 10,
+        "lon" : 14,
+        "zoom" : 2.6482
+      }
+    }
+  ],
+  "tiles" : {
+    "file" : "tiles.pmtiles",
+    "format" : "jpeg",
+    "maxZoom" : 2,
+    "minZoom" : 0,
+    "scale" : 1,
+    "tileSize" : 512
+  },
+  "title" : "Dust and smoke over Africa",
+  "version" : 1,
+  "zoom" : {
+    "max" : 3.65,
+    "min" : 2.43
+  }
+}

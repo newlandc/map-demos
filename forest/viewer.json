@@ -1,0 +1,137 @@
+{
+  "area" : {
+    "e" : 180,
+    "n" : 84.170645,
+    "s" : -83.891412,
+    "w" : -180
+  },
+  "content" : "sha256-ca2b1acdc4712101",
+  "credits" : [
+    {
+      "licence" : "ODbL",
+      "licenceUrl" : "https://opendatacommons.org/licenses/odbl/1-0/",
+      "text" : "© OpenStreetMap contributors",
+      "url" : "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "licence" : "Public domain",
+      "licenceUrl" : "https://www.naturalearthdata.com/about/terms-of-use/",
+      "text" : "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.",
+      "url" : "https://www.naturalearthdata.com"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "The World Bank: World Development Indicators (FAO) · Natural Earth"
+    },
+    {
+      "licence" : "Public domain",
+      "licenceUrl" : "https://www.naturalearthdata.com/about/terms-of-use/",
+      "text" : "ETOPO 2022, NOAA National Centers for Environmental Information (public domain). NOAA National Centers for Environmental Information. 2022: ETOPO 2022 15 Arc-Second Global Relief Model. DOI: 10.25921/fd45-gt74.",
+      "url" : "https://www.ncei.noaa.gov/products/etopo-global-relief-model"
+    }
+  ],
+  "creditsFile" : "CREDITS.txt",
+  "generator" : "Map",
+  "interactive" : true,
+  "look" : {
+    "glow" : [
+      0,
+      0,
+      0
+    ],
+    "ocean" : [
+      0.854902,
+      0.854902,
+      0.854902
+    ],
+    "paper" : [
+      1,
+      1,
+      1
+    ],
+    "space" : [
+      1,
+      1,
+      1
+    ]
+  },
+  "markers" : [
+
+  ],
+  "poster" : "poster.jpg",
+  "projection" : "eqearth",
+  "routes" : [
+
+  ],
+  "shots" : [
+    {
+      "easing" : {
+        "mode" : "inout",
+        "shape" : 2
+      },
+      "end" : 2.5,
+      "from" : {
+        "lat" : 5,
+        "lon" : -78,
+        "zoom" : 3.1573
+      },
+      "start" : 0.5,
+      "to" : {
+        "lat" : 5,
+        "lon" : 18,
+        "zoom" : 3.1573
+      }
+    },
+    {
+      "easing" : {
+        "mode" : "inout",
+        "shape" : 2
+      },
+      "end" : 5.5,
+      "from" : {
+        "lat" : 5,
+        "lon" : 18,
+        "zoom" : 3.1573
+      },
+      "start" : 3.5,
+      "to" : {
+        "lat" : 5,
+        "lon" : 112,
+        "zoom" : 3.1573
+      }
+    },
+    {
+      "easing" : {
+        "mode" : "inout",
+        "shape" : 2
+      },
+      "end" : 8.5,
+      "from" : {
+        "lat" : 5,
+        "lon" : 112,
+        "zoom" : 3.1573
+      },
+      "start" : 6.5,
+      "to" : {
+        "lat" : 0,
+        "lon" : 0,
+        "zoom" : 1.2101
+      }
+    }
+  ],
+  "tiles" : {
+    "file" : "tiles.pmtiles",
+    "format" : "jpeg",
+    "maxZoom" : 3,
+    "minZoom" : 0,
+    "scale" : 1,
+    "tileSize" : 512
+  },
+  "title" : "Forest area by country",
+  "version" : 1,
+  "zoom" : {
+    "max" : 4.16,
+    "min" : 1.21
+  }
+}

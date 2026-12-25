@@ -1,0 +1,19 @@
+© OpenStreetMap contributors
+Licence: ODbL, https://opendatacommons.org/licenses/odbl/1-0/
+Source: https://www.openstreetmap.org/copyright
+
+Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+Licence: Public domain, https://www.naturalearthdata.com/about/terms-of-use/
+Source: https://www.naturalearthdata.com
+
+We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Observing System Data and Information System (EOSDIS).
+Licence: Public domain, https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://nasa-gibs.github.io/gibs-api-docs/
+
+NASA Blue Marble: Next Generation (Reto Stöckli, NASA Earth Observatory), via NASA GIBS
+Licence: Public domain, https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://nasa-gibs.github.io/gibs-api-docs/
+
+NASA Worldview / GIBS: Terra and Aqua / MODIS combined value-added aerosol optical depth, 7 to 20 Dec 2026
+Licence: Public domain, https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://nasa-gibs.github.io/gibs-api-docs/

@@ -1,0 +1,26 @@
+© OpenStreetMap contributors
+Licence: ODbL, https://opendatacommons.org/licenses/odbl/1-0/
+Source: https://www.openstreetmap.org/copyright
+
+Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+Licence: Public domain, https://www.naturalearthdata.com/about/terms-of-use/
+Source: https://www.naturalearthdata.com
+
+ETOPO 2022, NOAA National Centers for Environmental Information (public domain). NOAA National Centers for Environmental Information. 2022: ETOPO 2022 15 Arc-Second Global Relief Model. DOI: 10.25921/fd45-gt74.
+Licence: Public domain, https://www.naturalearthdata.com/about/terms-of-use/
+Source: https://www.ncei.noaa.gov/products/etopo-global-relief-model
+
+2024 edition of the 20-meter grid digital terrain model Taiwan, Department of Land Administration, MOI
+Licence: Open Government Data License, version 1.0
+Source: https://data.gov.tw/en/datasets/169807
+
+COPERNICUS GLO-30, DLR e.V. 2010-2014, Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA. All rights reserved. Accessed via OpenTopography and AWS Open Data.
+Licence: COPERNICUS full, free and open license
+Source: https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+
+基盤地図情報（数値標高モデル）, 国土交通省国土地理院
+Licence: 国土地理院コンテンツ利用規約／測量法に基づく国土地理院長承認（使用）R 8JHs 131
+Source: https://service.gsi.go.jp/kiban/app/
+
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+Licence: Copernicus, https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice

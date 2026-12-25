@@ -1,0 +1,503 @@
+{
+  "area" : {
+    "e" : 35.184472,
+    "n" : 63.915907,
+    "s" : 23.231105,
+    "w" : -13.184472
+  },
+  "content" : "sha256-81bd4808fe37141e",
+  "credits" : [
+    {
+      "licence" : "ODbL",
+      "licenceUrl" : "https://opendatacommons.org/licenses/odbl/1-0/",
+      "text" : "© OpenStreetMap contributors",
+      "url" : "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "licence" : "Public domain",
+      "licenceUrl" : "https://www.naturalearthdata.com/about/terms-of-use/",
+      "text" : "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.",
+      "url" : "https://www.naturalearthdata.com"
+    },
+    {
+      "licence" : "Public domain",
+      "licenceUrl" : "https://www.naturalearthdata.com/about/terms-of-use/",
+      "text" : "ETOPO 2022, NOAA National Centers for Environmental Information (public domain). NOAA National Centers for Environmental Information. 2022: ETOPO 2022 15 Arc-Second Global Relief Model. DOI: 10.25921/fd45-gt74.",
+      "url" : "https://www.ncei.noaa.gov/products/etopo-global-relief-model"
+    },
+    {
+      "licence" : "Creative Commons Attribution 4.0",
+      "text" : "Digital terrain model, Latvijas Ģeotelpiskās informācijas aģentūra",
+      "url" : "https://www.lgia.gov.lv/en/Digit%C4%81lais%20reljefa%20modelis"
+    },
+    {
+      "licence" : "CC-BY-4.0",
+      "text" : "Digitales Geländehöhenmodell (ALS-DGM) - Höhenraster, BEV - Bundesamt für Eich- und Vermessungswesen",
+      "url" : "https://www.bev.gv.at/Services/Produkte/Digitales-Gelaendehoehenmodell/ALS-Hoehenraster.html"
+    },
+    {
+      "licence" : "CC-BY-4.0: Land Kärnten - data.gv.at",
+      "text" : "Digital Elevation Modell (DEM) Austria, geoland.at, Land Kärnten.",
+      "url" : "https://www.data.gv.at/datasets/b5de6975-417b-4320-afdb-eb2a9e2a1dbf?locale=de"
+    },
+    {
+      "licence" : "Creative Commons Namensnennung 4.0 International (CC BY 4.0)",
+      "text" : "Digitales Geländemodell 5 Meter - Burgenland, burgenland.at. Land Burgenland",
+      "url" : "https://www.burgenland.at/service/open-government-data/bestandsliste/detail/digitales-gelaendemodell-5-meter-burgenland/"
+    },
+    {
+      "licence" : "CC-BY-4.0: Land Kärnten - data.gv.at",
+      "text" : "Digitales Gelände- und Oberflächenmodell Kärnten, ktn.gv.at. Land Kärnten",
+      "url" : "https://www.data.gv.at/katalog/dataset/c4352e0c-f811-4c59-bdac-4ba199684fc2"
+    },
+    {
+      "licence" : "Creative Commons Namensnennung 4.0 International (CC BY 4.0)",
+      "text" : "Digitales Geländemodell (DGM) Land Oberösterreich, land-oberoesterreich.gv.at. Land Oberösterreich",
+      "url" : "https://www.data.gv.at/katalog/dataset/d8f39b43-f52b-4387-9b6d-b93b412a2fc2"
+    },
+    {
+      "licence" : "Creative Commons Namensnennung 4.0 International (CC BY 4.0)",
+      "text" : "Digitales Geländemodell 1 m (DGM) Land Salzburg, salzburg.gv.at. Land Salzburg",
+      "url" : "https://www.data.gv.at/katalog/dataset/093d4dec-8397-4faf-b690-b8cbe9a9dc31"
+    },
+    {
+      "licence" : "Model license for free reuse",
+      "text" : "Digitaal Hoogtemodel Vlaanderen II, DTM, raster, 1 m, agentschap Digitaal Vlaanderen",
+      "url" : "https://www.vlaanderen.be/datavindplaats/catalogus/digitaal-hoogtemodel-vlaanderen-ii-dtm-raster-1-m"
+    },
+    {
+      "licence" : "CC-BY 4.0",
+      "text" : "Relief de la Wallonie - Modèle Numérique de Terrain (MNT) 2021-2022, Service public de Wallonie (SPW)",
+      "url" : "https://geoportail.wallonie.be/catalogue/a004e570-99d6-4fe5-b83d-49b774409278.html"
+    },
+    {
+      "licence" : "CC0",
+      "licenceUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text" : "DTM Kanton Zürich, Kanton Zürich, Amt für Raumentwicklung, Abteilung Geoinformation",
+      "url" : "https://data.stadt-zuerich.ch/dataset/ktzh_digitales_terrainmodell__dtm__2021_bis_2022__ogd_"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Cyprus DTM 2019, Τμήμα Κτηματολογίου και Χωρομετρίας",
+      "url" : "https://www.data.gov.cy/el/dataset/ypsometria-inspire"
+    },
+    {
+      "licence" : "CC-BY 4.0",
+      "text" : "Digital Terrain Model of the Czech Republic, 4th generation (DMR 4G), INSPIRE theme Elevation (EL) - GRID 5 m, cuzk.gov.cz. Land Survey Office",
+      "url" : "https://geoportal.cuzk.cz/(S(rtmc0jv2tukm5cadwnkwsgd2))/Default.aspx?lng=EN&mode=TextMeta&side=vyskopis&metadataID=CZ-CUZK-EL&mapid=8&menu=304"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Digitales Geländemodell 1m (DGM1), Bayerische Vermessungsverwaltung",
+      "url" : "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dgm1"
+    },
+    {
+      "licence" : "Datenlizenz Deutschland - Zero - Version 2.0",
+      "text" : "Digitale Geländemodelle - ATKIS DGM, Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin",
+      "url" : "https://www.berlin.de/sen/sbw/stadtdaten/geoinformation/landesvermessung/geotopographie-atkis/dgm-digitale-gelaendemodelle/"
+    },
+    {
+      "licence" : "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+      "text" : "Digitales Geländemodell 1m Brandenburg, GeoBasis-DE / LGB",
+      "url" : "https://data.geobasis-bb.de/geobasis/daten/dgm/tif/"
+    },
+    {
+      "licence" : "CC-BY-4.0",
+      "text" : "ATKIS - DGM1 Land Bremen, Landesamt GeoInformation Bremen",
+      "url" : "https://www.metaver.de/trefferanzeige?docuuid=2351ABA6-019D-4155-853F-76EEFC26CA52"
+    },
+    {
+      "licence" : "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+      "text" : "DGM 1 Baden-Württemberg, LGL, www.lgl-bw.de, dl-de/by-2-0",
+      "url" : "https://www.lgl-bw.de/Produkte/Open-Data/"
+    },
+    {
+      "licence" : "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+      "text" : "Baden-Württemberg DGM ALS_3, LGL, www.lgl-bw.de, dl-de/by-2-0",
+      "url" : "https://www.lgl-bw.de/Produkte/3D-Produkte/Digitale-Gelaendemodelle/"
+    },
+    {
+      "licence" : "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+      "text" : "Digitales Höhenmodell Hamburg DGM 1, Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (LGV)",
+      "url" : "https://metaver.de/trefferanzeige?docuuid=A39B4E86-15E2-4BF7-BA82-66F9913D5640"
+    },
+    {
+      "licence" : "Datenlizenz Deutschland - Zero - Version 2.0",
+      "text" : "ATKIS-DGM 1, Hessisches Ministerium für Umwelt, Klimaschutz, Landwirtschaft und Verbraucherschutz",
+      "url" : "https://www.metaver.de/trefferanzeige?docuuid=dbf48a95-b44d-48b3-a5b4-981e4c1bd8e6"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Digitales Geländemodell 1m (DGM1) Mecklenburg-Vorpommern, © GeoBasis-DE/M-V 2025",
+      "url" : "https://www.laiv-mv.de/Geoinformation/Geobasisdaten/Gelaendemodelle/"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Digitales Geländemodell 1m (DGM1), Landesamtes für Geoinformation und Landesvermessung Niedersachsen (LGLN)",
+      "url" : "https://www.lgln.niedersachsen.de/startseite/geodaten_karten/3d_geobasisdaten/dgm/digitale-gelandemodelle-dgm-143150.html"
+    },
+    {
+      "licence" : "Datenlizenz Deutschland - Zero - Version 2.0",
+      "text" : "Digitales Geländemodell - Rasterweite 1 m, Ministerium des Innern des Landes Nordrhein-Westfalen",
+      "url" : "https://www.opengeodata.nrw.de/produkte/geobasis/hm/dgm1_tiff/dgm1_tiff/"
+    },
+    {
+      "licence" : "DL-DE->BY-2.0",
+      "text" : "Digitales Geländemodell Gitterweite 1 m, ©GeoBasis-DE / LVermGeoRP 2025",
+      "url" : "https://lvermgeo.rlp.de/geodaten-geoshop/open-data"
+    },
+    {
+      "licence" : "Datenlizenz Deutschland – Namensnennung – Version 2.0",
+      "text" : "DGM 1 Saarland, GeoBasis DE/LVGL-SL 2025",
+      "url" : "https://www.shop.lvgl.saarland.de/cloud/index.php/s/wWELJP3D5aRsrqi?path=%2FOD_DGM1_tiff_LK"
+    },
+    {
+      "licence" : "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+      "text" : "Digitales Geländemodell (DGM1), GeoSN, dl-de/by-2-0",
+      "url" : "https://www.geodaten.sachsen.de/downloadbereich-digitale-hoehenmodelle-4851.html"
+    },
+    {
+      "licence" : "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+      "text" : "DGM - Digitales Geländemodell, Landesamt für Vermessung und Geoinformation Sachsen-Anhalt (LVermGeo)",
+      "url" : "https://www.lvermgeo.sachsen-anhalt.de/de/gdp-dgm-dom-lsa.html"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "DGM 1 Schleswig-Holstein, © GeoBasis-DE/LVermGeo SH/CC BY 4.0",
+      "url" : "https://geodaten.schleswig-holstein.de/gaialight-sh/_apps/dladownload/dl-dgm1.html"
+    },
+    {
+      "licence" : "Datenlizenz Deutschland - Namensnennung - Version 2.0",
+      "text" : "DGM 1 Thüringen, © GDI-Th",
+      "url" : "https://tlbg.thueringen.de/geobasisdaten/3d-informationen/digitale-gelaendemodelle#c75998"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Danmarks Højdemodel - Terræn, Klimadatastyrelsen Danmark",
+      "url" : "https://dataforsyningen.dk/data/930"
+    },
+    {
+      "licence" : "Open Government Data",
+      "text" : "DTM hæddarmodell, The Faroese Environment Agency, Umhvørvisstovan",
+      "url" : "https://www.foroyakort.fo/tak-datur-nidur/dtm-og-dsm-haeddarmodell"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Elevation model Greenland, Klimadatastyrelsen Danmark",
+      "url" : "https://dataforsyningen.dk/data/4780"
+    },
+    {
+      "licence" : "Republic of Estonia Land and Spatial Development Board opendata licence 2025",
+      "text" : "Elevation Data Estonia 1m, Elevation data 2021-2024, Republic of Estonia Land and Spatial Development Board",
+      "url" : "https://geoportaal.maaamet.ee/eng/spatial-data/elevation-data-p308.html"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Modelo Digital del Terreno - MDT02, MDT02-cob2 2015-2021 CC-BY 4.0 scne.es",
+      "url" : "https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-terreno-mdt02-segunda-cobertura"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Digital Terrain Model 1st Coverage with 5 m grid spacing, CC-BY 4.0 scne.es 2025",
+      "url" : "https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-terreno-mdt05-primera-cobertura"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Modelo Digital del Terreno - MDT50, CC-BY 4.0 scne.es 2022-2025",
+      "url" : "https://centrodedescargas.cnig.es/CentroDescargas/lidar-tercera-cobertura"
+    },
+    {
+      "licence" : "Attribution 4.0 International (CC BY 4.0)",
+      "text" : "Elevation model 2 m, National Land Survey of Finland 2025. Downloaded via GeoCubes.",
+      "url" : "https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/datasets-and-interfaces/product-descriptions/elevation-model-2-m"
+    },
+    {
+      "licence" : "Licence Ouverte / Open Licence version 2.0",
+      "text" : "MNT LiDAR HD, Institut national de l'information géographique et forestière IGN",
+      "url" : "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+    },
+    {
+      "licence" : "Licence Ouverte / Open Licence version 2.0",
+      "text" : "RGE ALTI® 1m Corsica, Institut national de l'information géographique et forestière IGN",
+      "url" : "https://geoservices.ign.fr/rgealti"
+    },
+    {
+      "licence" : "Licence Ouverte / Open Licence version 2.0",
+      "text" : "RGE ALTI® 1m Metropolitan France, Institut national de l'information géographique et forestière IGN",
+      "url" : "https://geoservices.ign.fr/rgealti"
+    },
+    {
+      "licence" : "Licence Ouverte / Open Licence version 2.0",
+      "text" : "RGE ALTI® 5m Corsica, Institut national de l'information géographique et forestière IGN",
+      "url" : "https://geoservices.ign.fr/rgealti"
+    },
+    {
+      "licence" : "Licence Ouverte / Open Licence version 2.0",
+      "text" : "RGE ALTI® 5m Metropolitan France, Institut national de l'information géographique et forestière IGN",
+      "url" : "https://geoservices.ign.fr/rgealti"
+    },
+    {
+      "licence" : "COPERNICUS full, free and open license",
+      "text" : "COPERNICUS GLO-30, DLR e.V. 2010-2014, Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA. All rights reserved. Accessed via OpenTopography and AWS Open Data.",
+      "url" : "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "ÍslandsDEM útgáfa 1.0, Natural Science Institute of Iceland",
+      "url" : "https://gatt.lmi.is/geonetwork/srv/eng/catalog.search#/metadata/e6712430-a63c-4ae5-9158-c89d16da6361"
+    },
+    {
+      "licence" : "ASTER GDEM Public Domain",
+      "text" : "10 meter Digital Elevation Model (DEM) of Israel, ASTER GDEM courtesy of METI and NASA processed by 4cast LTD using VTbuilder",
+      "url" : "https://www.jspacesystems.or.jp/ersdac/GDEM/E/"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Modello Digitale del Terreno (DTM), Dati estratti dal Modello Digitale del Terreno (DTM) della Regione Autonoma Valle d'Aosta",
+      "url" : "https://geoportale.regione.vda.it/download/dtm/"
+    },
+    {
+      "licence" : "Creative Commons CCZero",
+      "text" : "Digitales Geländemodell (DGM 2,5m), Amt für Landesplanung und Kartografie, Autonome Provinz Bozen",
+      "url" : "https://natur-raum.provinz.bz.it/de/digitale-hohenmodelle"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "DTM 5X5 - Modello digitale del terreno (ed. 2015), Regione Lombardia",
+      "url" : "https://geodati.gov.it/geoportale/eng/metadata-search-results?keyword=dfc98d60-5f02-4a2b-8113-5ad24cc53a9c"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "RIPRESA AEREA ICE 2009-2011 - DTM 5, Regione Piemonte - A1613B - Sistema informativo territoriale e ambientale",
+      "url" : "https://www.geoportale.piemonte.it/geonetwork/srv/api/records/r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e"
+    },
+    {
+      "licence" : "CC-BY 4.0",
+      "text" : "DTM e DSM passo 1 m fascia costiera 2008, Regione Autonoma della Sardegna",
+      "url" : "https://webgis2.regione.sardegna.it/geonetwork/srv/ita/catalog.search#/metadata/R_SARDEG:BFPNM"
+    },
+    {
+      "licence" : "CC-BY 4.0",
+      "text" : "DTM e DSM passo 1 metro dei centri urbani interni della Sardegna volo 2013, Regione Autonoma della Sardegna",
+      "url" : "https://webgis2.regione.sardegna.it/geonetwork/srv/ita/catalog.search#/metadata/R_SARDEG:7f606501-8ef8-4fa0-99ad-54811f370308"
+    },
+    {
+      "licence" : "CC-BY 4.0",
+      "text" : "Modello digitale del terreno (MDT) 2m - Volo ATA 2012 2013, Regione Siciliana - Assessorato del Territorio e dell'Ambiente - Area 2 Interdipartimentale - Nodo Regionale S.I.T.R",
+      "url" : "https://www.sitr.regione.sicilia.it/geoportale/it/Metadata/Details/946"
+    },
+    {
+      "licence" : "CC BY 2.5",
+      "text" : "LiDAR PAT 2014 integrato con voli 2018 ed il LiDAR 2011 di Campolongo, Provincia Autonoma di Trento - Ufficio Sistemi Informativi - Servizio autorizzazioni e valutazioni ambientali",
+      "url" : "http://www.territorio.provincia.tn.it/portal/server.pt?open=514&objID=23954&mode=2"
+    },
+    {
+      "licence" : "CC0",
+      "licenceUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text" : "LiDAR 2019 - Modèle numérique de terrain (MNT), Administration du cadastre et de la topographie Luxembourg",
+      "url" : "https://data.public.lu/fr/datasets/lidar-2019-modele-numerique-de-terrain-mnt/#/information"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Actueel Hoogtebestand Nederland, AHN5 5m, AHN.nl",
+      "url" : "https://www.ahn.nl/dataroom"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Terrengmodellar (DTM), Kartverket",
+      "url" : "https://www.kartverket.no/api-og-data/terrengdata"
+    },
+    {
+      "licence" : "Open Government Data (Art. 40a. geod. i kartogr.)",
+      "text" : "Numeryczny Model Terenu 1 m, Head Office of Geodesy and Cartography (GUGiK), National Geodetic and Cartographic Resource (PZGiK), Poland",
+      "url" : "https://www.geoportal.gov.pl/"
+    },
+    {
+      "licence" : "Open Government Data (Art. 40a. geod. i kartogr.)",
+      "text" : "Numeryczny Model Terenu 5 m, Head Office of Geodesy and Cartography (GUGiK), National Geodetic and Cartographic Resource (PZGiK), Poland",
+      "url" : "https://www.geoportal.gov.pl/"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Digital Elevation Models of mainland Portugal, Direção-Geral do Território",
+      "url" : "https://cdd.dgterritorio.gov.pt/dgt-fe/catalogos/colecoes?filter=LiDAR+-+Modelos+Digitais+do+Relevo&language=en"
+    },
+    {
+      "licence" : "CC BY 4.0",
+      "licenceUrl" : "https://creativecommons.org/licenses/by/4.0/",
+      "text" : "Modelo Digital do Terreno (MDT) da Ilha da Madeira, Instituto Geográfico Portugês",
+      "url" : "https://catalogo-irig.madeira.gov.pt/geonetwork/srv/eng/catalog.search;jsessionid=38D04EB2937EF1FCD8FDC9E697BF4B3A#/metadata/74238358-6eee-45e1-a8fa-3a518321d4ba"
+    },
+    {
+      "licence" : "Romanian Open Government License v1.0 (OGL-ROU-1.0)",
+      "text" : "LAKI II MNT 0.5m, www.geoportal.gov.ro",
+      "url" : "https://geoportal.ancpi.ro/portal/apps/webappviewer/index.html?id=3f34ee5af71c400396dda574f0d53274"
+    },
+    {
+      "licence" : "CC0",
+      "licenceUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text" : "Markhöjdmodell Nedladdning, Lantmäteriet",
+      "url" : "https://www.lantmateriet.se/sv/geodata/vara-produkter/produktlista/markhojdmodell-nedladdning/"
+    },
+    {
+      "licence" : "Creative Commons Attribution 4.0",
+      "text" : "DMR - digitalni model reliefa, Slovenian Environment Agency (ARSO)",
+      "url" : "http://www.evode.gov.si/index.php?id=87"
+    },
+    {
+      "licence" : "CC BY Creative Commons Attribution („uvedenie autora“) 4.0",
+      "text" : "DMR v 5.0, ÚGKK SR",
+      "url" : "https://geoportal.gov.sk/gallery/datasets/detail/c310bf1e-68a0-43b9-9955-c7dad13a93aa?csrt=4917832570778447195"
+    },
+    {
+      "licence" : "Open Government Data",
+      "text" : "swissALTI3D, Federal Office of Topography swisstopo",
+      "url" : "https://www.swisstopo.admin.ch/en/height-model-swissalti3d"
+    },
+    {
+      "licence" : "Creative Commons Namensnennung 4.0 International (CC BY 4.0)",
+      "text" : "TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1), Istituto Nazionale di Geofisica e Vulcanologia (INGV)",
+      "url" : "https://tinitaly.pi.ingv.it/Download_Area1_1.html"
+    },
+    {
+      "licence" : "Open Government Licence",
+      "text" : "LIDAR Composite Digital Terrain Model (DTM) - 1m, © Environment Agency",
+      "url" : "https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc"
+    },
+    {
+      "licence" : "Open Government Licence",
+      "text" : "LiDAR for Scotland Phase 1 - DTM, Scottish Government",
+      "url" : "https://www.spatialdata.gov.scot/geonetwork/srv/eng/catalog.search#/metadata/40017f89-2857-49cb-a913-e0784f250769"
+    },
+    {
+      "licence" : "Open Government License",
+      "text" : "Wales DTM 1m, Welsh Government and NRW",
+      "url" : "https://datamap.gov.wales/maps/lidar-data-download/"
+    },
+    {
+      "licence" : "Copernicus",
+      "licenceUrl" : "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "text" : "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+    }
+  ],
+  "creditsFile" : "CREDITS.txt",
+  "generator" : "Map",
+  "interactive" : true,
+  "look" : {
+    "glow" : [
+      0.721569,
+      0.564706,
+      0.290196
+    ],
+    "ocean" : [
+      0.043137,
+      0.05098,
+      0.070588
+    ],
+    "paper" : [
+      0.019608,
+      0.019608,
+      0.023529
+    ],
+    "space" : [
+      0.019608,
+      0.019608,
+      0.023529
+    ]
+  },
+  "markers" : [
+
+  ],
+  "poster" : "poster.jpg",
+  "projection" : "globe",
+  "routes" : [
+
+  ],
+  "shots" : [
+    {
+      "easing" : {
+        "mode" : "inout",
+        "shape" : 2
+      },
+      "end" : 2.7,
+      "from" : {
+        "lat" : 44,
+        "lon" : 11,
+        "zoom" : 5.2424
+      },
+      "start" : 0.5,
+      "to" : {
+        "lat" : 46.2,
+        "lon" : 8.6,
+        "zoom" : 6.2281
+      }
+    },
+    {
+      "easing" : {
+        "mode" : "inout",
+        "shape" : 2
+      },
+      "end" : 5.7,
+      "from" : {
+        "lat" : 46.2,
+        "lon" : 8.6,
+        "zoom" : 6.2281
+      },
+      "start" : 3.5,
+      "to" : {
+        "lat" : 41.6,
+        "lon" : 14.5,
+        "zoom" : 5.9576
+      }
+    },
+    {
+      "easing" : {
+        "mode" : "inout",
+        "shape" : 2
+      },
+      "end" : 8.7,
+      "from" : {
+        "lat" : 41.6,
+        "lon" : 14.5,
+        "zoom" : 5.9576
+      },
+      "start" : 6.5,
+      "to" : {
+        "lat" : 42.6,
+        "lon" : 0.6,
+        "zoom" : 6.307
+      }
+    }
+  ],
+  "tiles" : {
+    "file" : "tiles.pmtiles",
+    "format" : "jpeg",
+    "maxZoom" : 6,
+    "minZoom" : 0,
+    "scale" : 1,
+    "tileSize" : 512
+  },
+  "title" : "The Alps in relief",
+  "version" : 1,
+  "zoom" : {
+    "max" : 7.31,
+    "min" : 5.24
+  }
+}

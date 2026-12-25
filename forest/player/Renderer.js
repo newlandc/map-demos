@@ -1,36 +1,62 @@
-// The tile pass on WebGPU (browser only): the frame's order is MapRenderer's for imagery alone (the background, a flat
+// The tile pass on WebGPU (browser only; RendererGL.js is the same on WebGL 2, and `makeRenderer` chooses): the frame's order is MapRenderer's for imagery alone (the background, a flat
 // map's outline filled with the ocean, then each tile once a sample by its owner class, then the loading outlines), with
 // four samples a pixel, as the app's offscreen frames. And `ImageryPool`, the GPU's tiles (TexturePool's part for one
 // layer): tiles' bytes from a TileStore, decoded with their mipmaps and put in slots of one texture array, the least
 // recently drawn given up first.
 import { readableRefine } from "./Cover.js";
+import { onTouch } from "./Embed.js";
+import { capLevels, tileLevels } from "./Levels.js";
+import { RendererGL } from "./RendererGL.js";
 import { SHADERS } from "./Shaders.js";
 import { UNIFORM_BYTES } from "./MapFrame.js";
-import { TILE_WORDS, pack } from "./TilePass.js";
+import { GRID, TILE_WORDS, outlineFan, pack, slotsFor } from "./TilePass.js";
 import { TileKey } from "./TileKey.js";
 import { TileStore, wait } from "./TileStore.js";
 
-// shortcut: one texture array of 256-pixel tiles at the default limit of 256 layers (89 MB with mipmaps); a source of
-// other sizes, or a view needing more, wants the app's pages.
-/** A frame needs as many tiles whatever their pixels (the app's split rule is by size on the screen), so 256 tiles of 256 px (89 MB) or 128 of 512 px (179 MB). */
-const slotsFor = (tile) => (tile > 512 ? 44 : tile > 256 ? 128 : 256);   // 89 MB, 179 MB, 246 MB (1024 px tiles with their mipmaps are 5.6 MB each)
 const SAMPLES = 4;
 const DEPTH = "depth24plus-stencil8";
-const { VERTEX, FRAGMENT } = GPUShaderStage;
+
+/**
+ * What draws the map: WebGPU, else WebGL 2 (`gl`: WebGL 2 at once). WebGL draws on a new canvas in the given one's place, since a
+ * canvas that has given one kind of context, or lost one, gives no other: the renderer's `canvas` is the one to use.
+ */
+export async function makeRenderer(canvas, tile, gl = false) {
+  if (!gl) {
+    try { return await Renderer.create(canvas, tile); } catch (e) { console.info(`Drawing with WebGL 2: ${e.message}`); }
+  }
+  const fresh = canvas.cloneNode();
+  canvas.replaceWith(fresh);
+  return RendererGL.create(fresh, tile);
+}
 
 export class Renderer {
   /** `tile`: the pixels of a tile's side in the source (256 or 512). */
   static async create(canvas, tile = 256) {
     const adapter = await navigator.gpu?.requestAdapter();
     if (!adapter) throw new Error("This browser has no WebGPU.");
-    return new Renderer(canvas, await adapter.requestDevice(), tile);
+    const device = await adapter.requestDevice(), kinds = ["validation", "out-of-memory", "internal"];
+    kinds.forEach((k) => device.pushErrorScope(k));         // (WebGPU reports a pipeline or texture it could not make only here: without this the map stays blank)
+    try {
+      const made = new Renderer(canvas, device, tile);
+      const error = (await Promise.all(kinds.map(() => device.popErrorScope()))).find(Boolean);
+      if (error) throw new Error(error.message);
+      made.context = canvas.getContext("webgpu");
+      made.context.configure({ device, format: made.format, alphaMode: "opaque" });
+      return made;
+    } catch (e) {
+      device.destroy();
+      throw e;
+    }
   }
 
   constructor(canvas, device, tile = 256) {
-    Object.assign(this, { canvas, device, tile, slotCount: slotsFor(tile), format: navigator.gpu.getPreferredCanvasFormat(), size: [0, 0], fans: new Map() });
-    this.context = canvas.getContext("webgpu");
-    this.context.configure({ device, format: this.format, alphaMode: "opaque" });
-    device.addEventListener("uncapturederror", (e) => console.error("WebGPU:", e.error.message));
+    Object.assign(this, { canvas, device, tile, slotCount: slotsFor(tile, onTouch()), format: navigator.gpu.getPreferredCanvasFormat(), size: [0, 0], fans: new Map() });
+    /** Resolves when the device is gone (its `reason` "destroyed" when `destroy` did it) or fails at its work: the map must be drawn another way. */
+    this.lost = new Promise((ok) => {
+      device.lost.then(ok);
+      device.addEventListener("uncapturederror", (e) => { console.error("WebGPU:", e.error.message); ok({ reason: "error" }); });
+    });
+    const { VERTEX, FRAGMENT } = GPUShaderStage;
     const module = device.createShaderModule({ code: SHADERS });
     this.layout = device.createBindGroupLayout({ entries: [
       { binding: 0, visibility: VERTEX | FRAGMENT, buffer: { type: "uniform" } },
@@ -59,10 +85,8 @@ export class Renderer {
     this.tileOutline = pipe("tile_vertex", "tile_fragment", { blend: { color: over, alpha: over } });
 
     this.uniform = device.createBuffer({ size: UNIFORM_BYTES, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
-    const ix = [];
-    for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) { const a = r * 17 + c; ix.push(a, a + 1, a + 17, a + 1, a + 18, a + 17); }
-    this.grid = device.createBuffer({ size: ix.length * 2, usage: GPUBufferUsage.INDEX, mappedAtCreation: true });
-    new Uint16Array(this.grid.getMappedRange()).set(ix);
+    this.grid = device.createBuffer({ size: GRID.length * 2, usage: GPUBufferUsage.INDEX, mappedAtCreation: true });
+    new Uint16Array(this.grid.getMappedRange()).set(GRID);
     this.grid.unmap();
     const usage = GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST | GPUTextureUsage.RENDER_ATTACHMENT;
     this.pages = device.createTexture({ size: [tile, tile, this.slotCount], mipLevelCount: Math.log2(tile) + 1, format: "rgba8unorm", usage });
@@ -97,20 +121,14 @@ export class Renderer {
 
   /** The polar caps' picture (the north cap over the south, as bluemarble_caps.jpg), with its mipmaps. */
   async loadCaps(url, signal) {
-    const img = await createImageBitmap(await (await fetch(url, { signal })).blob());
-    if (signal?.aborted) return img.close();      // (the element left the page meanwhile: its device is gone)
-    const [w, h] = [img.width, img.height / 2], levels = Math.floor(Math.log2(Math.max(w, h))) + 1;
-    const tex = this.device.createTexture({ size: [w, h, 2], mipLevelCount: levels, format: "rgba8unorm",
+    const caps = await capLevels(url, signal);
+    if (!caps) return;      // (the element left the page meanwhile: its device is gone)
+    const tex = this.device.createTexture({ size: [caps[0][0].width, caps[0][0].height, 2], mipLevelCount: caps[0].length, format: "rgba8unorm",
                                             usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST | GPUTextureUsage.RENDER_ATTACHMENT });
-    for (let slice = 0; slice < 2; slice++) {
-      for (let l = 0; l < levels; l++) {
-        const [lw, lh] = [Math.max(w >> l, 1), Math.max(h >> l, 1)];
-        const b = await createImageBitmap(img, 0, slice * h, w, h, { resizeWidth: lw, resizeHeight: lh, resizeQuality: "high" });
-        this.device.queue.copyExternalImageToTexture({ source: b }, { texture: tex, mipLevel: l, origin: [0, 0, slice] }, [lw, lh]);
-        b.close();
-      }
-    }
-    img.close();
+    caps.forEach((levels, cap) => levels.forEach((b, l) => {
+      this.device.queue.copyExternalImageToTexture({ source: b }, { texture: tex, mipLevel: l, origin: [0, 0, cap] }, [b.width, b.height]);
+      b.close();
+    }));
     [this.caps, this.hasCaps, this._group] = [tex, true, null];
   }
 
@@ -130,8 +148,7 @@ export class Renderer {
     const key = `${frame.flat.key} ${frame.flat.lonC} ${frame.pansRound}`;
     let f = this.fans.get(key);
     if (!f) {
-      const ring = frame.outline(), xy = [];
-      for (let i = 0; i < ring.length; i++) { const [a, b] = [ring[i], ring[(i + 1) % ring.length]]; xy.push(0, 0, a.x, a.y, b.x, b.y); }
+      const xy = outlineFan(frame);
       const buffer = this.device.createBuffer({ size: xy.length * 4, usage: GPUBufferUsage.VERTEX, mappedAtCreation: true });
       new Float32Array(buffer.getMappedRange()).set(xy);
       buffer.unmap();
@@ -175,13 +192,13 @@ export class Renderer {
     pass.setIndexBuffer(this.grid, "uint16");
     if (tiles.length) {
       pass.setPipeline(this.tileMark);
-      pass.drawIndexed(1536, tiles.length);
+      pass.drawIndexed(GRID.length, tiles.length);
       pass.setPipeline(this.tileColour);
-      pass.drawIndexed(1536, tiles.length);
+      pass.drawIndexed(GRID.length, tiles.length);
     }
     if (outlines.length) {
       pass.setPipeline(this.tileOutline);
-      pass.drawIndexed(1536, outlines.length, 0, 0, tiles.length);
+      pass.drawIndexed(GRID.length, outlines.length, 0, 0, tiles.length);
     }
     pass.end();
     const t0 = performance.now();
@@ -211,20 +228,6 @@ export class Renderer {
     [buf, tex].forEach((x) => x.destroy());
     return out;
   }
-}
-
-/** A tile's bytes (a JPEG or PNG) as its mip levels, `TILE` px (its side) down to 1. */
-async function decode(bytes, TILE) {
-  const top = await createImageBitmap(new Blob([bytes]));
-  const levels = [top];
-  try {
-    if (top.width !== TILE || top.height !== TILE) throw new Error(`a tile of ${top.width} x ${top.height} px: the pool takes ${TILE}`);
-    for (let s = TILE >> 1; s >= 1; s >>= 1) levels.push(await createImageBitmap(top, { resizeWidth: s, resizeHeight: s, resizeQuality: "high" }));
-  } catch (e) {
-    levels.forEach((b) => b.close());      // (a refused tile's bitmaps would wait for garbage collection)
-    throw e;
-  }
-  return levels;
 }
 
 export class ImageryPool {
@@ -281,7 +284,7 @@ export class ImageryPool {
 
   decode(s, bytes) {
     this.decoding.add(s);
-    decode(bytes, this.renderer.tile).then((levels) => {
+    tileLevels(bytes, this.renderer.tile).then((levels) => {
       const slot = this.stopped ? null : this.slot();
       if (slot !== null) {
         this.renderer.upload(slot, levels);

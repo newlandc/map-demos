@@ -1,7 +1,8 @@
 // The map-viewer element: <map-viewer src="https://example.org/my-map/"></map-viewer>. `src` is a package's
 // folder. It reads viewer.json, shows the poster at once, then the map: the app's renderer and hand, held to the manifest's
 // area and zoom, in its projection and colours. No request goes to any address but the package's own folder.
-// Attributes: `no-webgpu` (behave as a browser without WebGPU), `interactive="false"` (a still map, whatever the manifest says).
+// It draws with WebGPU, or with WebGL 2 where there is none (`?gl=2` in the page's address: WebGL 2 at once, for testing).
+// Attributes: `no-webgpu` (the still picture, as a browser with neither has), `interactive="false"` (a still map, whatever the manifest says).
 // A manifest's shots play with Play, Pause, Next and Back (Space, PageDown and PageUp on the map); a hand on the map takes hold of
 // it and "Back to the story" gives it back. Markers are buttons over the map; routes are drawn on a canvas over it.
 import { Camera } from "./Camera.js";
@@ -14,22 +15,24 @@ import { Meter } from "./Meter.js";
 import { css, markerPlace, ROUTE_WIDTH, routeLines } from "./Overlay.js";
 import { trackLook } from "./Tracks.js";
 import { PMTiles } from "./PMTiles.js";
-import { ImageryPool, Renderer } from "./Renderer.js";
+import { ImageryPool, makeRenderer } from "./Renderer.js";
 import { Player, Story } from "./Story.js";
 
 const CSS = `
-:host { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0a1018; color: #f2f2f2; font: 13px/1.4 system-ui, sans-serif; }
+:host { --low: 0px; display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0a1018; color: #f2f2f2; font: 13px/1.4 system-ui, sans-serif; }
 [hidden] { display: none !important; }
 img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 img { object-fit: contain; }
 canvas { opacity: 0; touch-action: none; outline: none; }
+canvas, .bar, .markers { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.bar, .markers, .credits { touch-action: manipulation; }      /* (two quick taps on Next don't zoom the page) */
 canvas.on { opacity: 1; transition: opacity 0.25s; }
 canvas:focus-visible { outline: 3px solid #c6ff3d; outline-offset: -3px; }
 .note { position: absolute; left: 8px; right: 8px; top: 8px; margin: 0; padding: 8px 10px; background: rgba(10, 16, 24, 0.85); border-radius: 4px; }
 .note:empty { display: none; }
 .hint { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 8px 10px; background: rgba(10, 16, 24, 0.85); border-radius: 4px; font-size: 15px; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
 .hint.on { opacity: 1; transition: opacity 0.15s; }
-.credits { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; align-items: baseline; padding: 4px 8px; background: rgba(10, 16, 24, 0.7); font-size: 12px; }
+.credits { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; align-items: baseline; padding: 4px 8px calc(4px + var(--low)); background: rgba(10, 16, 24, 0.7); font-size: 12px; }
 .line { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 summary { cursor: pointer; white-space: nowrap; }
 summary:focus-visible, a:focus-visible { outline: 2px solid #c6ff3d; outline-offset: 2px; }
@@ -42,11 +45,11 @@ canvas.routes { opacity: 1; pointer-events: none; }
 .mk > button.pin { left: -10px; top: -24px; width: 20px; height: 20px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
 .mk > button:focus-visible, .bar button:focus-visible { outline: 3px solid #c6ff3d; outline-offset: 2px; }
 .info { position: absolute; left: 16px; top: -14px; pointer-events: auto; white-space: nowrap; padding: 6px 10px; border-radius: 4px; background: rgba(10, 16, 24, 0.92); }
-.date { position: absolute; left: 8px; bottom: 34px; margin: 0; text-shadow: 0 1px 3px #000; font-size: 20px; pointer-events: none; }
-.bar:not([hidden]) ~ .date { bottom: 96px; }      /* (over the story's buttons and caption) */
-.bar { position: absolute; left: 8px; bottom: 34px; display: flex; gap: 6px; }
+.date { position: absolute; left: 8px; bottom: calc(34px + var(--low)); margin: 0; text-shadow: 0 1px 3px #000; font-size: 20px; pointer-events: none; }
+.bar:not([hidden]) ~ .date { bottom: calc(96px + var(--low)); }      /* (over the story's buttons and caption) */
+.bar { position: absolute; left: 8px; bottom: calc(34px + var(--low)); display: flex; gap: 6px; }
 .bar button { font: inherit; color: inherit; padding: 4px 10px; border: 1px solid #5a6572; border-radius: 4px; background: rgba(10, 16, 24, 0.85); cursor: pointer; }
-.caption { position: absolute; left: 8px; right: 8px; bottom: 70px; margin: 0; padding: 0; text-shadow: 0 1px 3px #000; font-size: 15px; pointer-events: none; }
+.caption { position: absolute; left: 8px; right: 8px; bottom: calc(70px + var(--low)); margin: 0; padding: 0; text-shadow: 0 1px 3px #000; font-size: 15px; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { canvas.on, .hint { transition: none; } }
 `;
 
@@ -93,28 +96,18 @@ class MapViewer extends HTMLElement {
     this.poster.hidden = false;
     this.poster.onload = () => { this.timing.poster = performance.now() - t0; };   // (a poster that will not load leaves the map to draw)
     this.poster.src = got.urls.poster;
-    if (!canDraw(navigator, this.hasAttribute("no-webgpu"))) { this.note.textContent = NO_GPU; return; }
+    if (!canDraw(globalThis, this.hasAttribute("no-webgpu"))) { this.note.textContent = NO_GPU; return; }
     await this.draw(m, got.urls, m.interactive && this.getAttribute("interactive") !== "false", t0, life);
   }
 
   async draw(m, urls, interactive, t0, life) {
-    const { canvas } = this;
-    const [made, opened] = await Promise.allSettled([Renderer.create(canvas, m.tiles.tileSize), PMTiles.open(rangeReader(urls.tiles, life.signal), gunzip)]);
+    const gl = new URLSearchParams(document.location?.search).get("gl") === "2";
+    const [made, opened] = await Promise.allSettled([makeRenderer(this.canvas, m.tiles.tileSize, gl), PMTiles.open(rangeReader(urls.tiles, life.signal), gunzip)]);
     if (made.status === "fulfilled") life.add(() => made.value.destroy());      // (put down last, and at once if the element left meanwhile)
     if (life.over) return;
     const failed = made.status === "rejected" ? [NO_GPU, made.reason] : opened.status === "rejected" ? [NO_TILES, opened.reason] : null;
     if (failed) { console.warn(failed[1]); this.note.textContent = failed[0]; return; }      // (anything else that goes wrong: `start`'s caller)
-    const [renderer, archive] = [made.value, opened.value];
-    // (the GPU was reset or taken away: the canvas would stay frozen or blank, so the poster and a sentence take its place; a device
-    // the element destroys itself on leaving is not that)
-    watchLost(renderer.device, () => {
-      canvas.hidden = true;
-      this.poster.removeAttribute("aria-hidden");
-      this.note.textContent = "This is a still picture. To move the map again, reload the page.";
-    });
-    const pool = new ImageryPool(renderer, archive, () => this.view?.redraw(), { box: m.area, scale: m.tiles.scale });
-    life.add(() => pool.stop());
-    if (urls.caps) renderer.loadCaps(urls.caps, life.signal).then(() => this.view?.redraw()).catch((e) => { if (!life.over) console.warn("the polar caps:", e); });
+    const canvas = this.canvas = made.value.canvas;      // (a later one, after a loss, is a copy of it: these attributes and all)
     const flat = Projections.make(m.projection, m.centralMeridian);
     const label = `${m.title}. Map.${interactive ? " Drag or use the arrow keys to move. Press plus or minus to zoom." : ""}${m.shots.length && interactive ? " Press Space to play or pause. Press Page Down for the next camera move, or Page Up for the one before." : ""}`;
     canvas.setAttribute("aria-label", label);
@@ -122,10 +115,10 @@ class MapViewer extends HTMLElement {
     canvas.setAttribute("aria-roledescription", "map");
     if (interactive) canvas.tabIndex = 0;
     canvas.hidden = false;
-    let moved = false, player = null;     // (until the visitor first moves the map, a resize frames the area again)
+    let moved = false, hand = null, player = null;     // (until the visitor first moves the map, a resize frames the area again)
     const fresh = (w, h) => {
       const limits = limitsFor(m, w, h, flat), at = startView(m, w, h, flat, limits);
-      const hand = new Hand(new Camera(at.lon, at.lat, at.s, flat), w, h, { limits });
+      hand = new Hand(new Camera(at.lon, at.lat, at.s, flat), w, h, { limits });
       // a map with shots opens on the first shot's start (the Player shows it); the hand's first move takes hold of the story
       player = m.shots.length ? new Player(new Story(storyShots(m, w, h, flat), flat), hand) : null;
       const take = hand.onHand;
@@ -133,7 +126,7 @@ class MapViewer extends HTMLElement {
       return hand;
     };
     const fit = () => {                   // (the limits and the shots' zoom are the manifest's at the view's size, so they follow it)
-      const [w, h] = [canvas.clientWidth, canvas.clientHeight], old = this.view?.hand;
+      const { clientWidth: w, clientHeight: h } = this.canvas, old = this.view?.hand;
       if (!old || !w || !h) return;
       if (!moved && !player) return this.view.setHand(fresh(w, h));
       old.limits = limitsFor(m, w, h, flat);
@@ -156,29 +149,73 @@ class MapViewer extends HTMLElement {
       },
     };
     life.add(() => clearTimeout(hide));
-    const touch = () => { canvas.style.touchAction = !interactive ? "auto" : inPage() ? "pan-x pan-y" : "none"; };
-    this.view = new MapView(canvas, renderer, pool, {
-      style: styleColours({ ...m.look, land: m.look.paper }), interactive, onResize: () => { touch(); fit(); }, meter: this.meter, page,
-      onFrame: (f, p) => {
-        overlay(f, storyClock(player, m));
-        ui.update();
-        if (this.timing.map || (!p.drawn && p.loading)) return;     // (the poster stays until some tiles are drawn)
-        this.timing.map = performance.now() - t0;
-        canvas.classList.add("on");
-        this.poster.setAttribute("aria-hidden", "true");
-      },
-    });
-    life.add(() => this.view.stop());
-    touch();
-    this.view.setHand(fresh(canvas.clientWidth, canvas.clientHeight), player);
+    const touch = () => { this.canvas.style.touchAction = !interactive ? "auto" : inPage() ? "pan-x pan-y" : "none"; };
+    // (two fingers on a button or a marker pinch no page: WebKit's own event, which touch-action on the canvas alone does not cover)
+    if (interactive) this.addEventListener("gesturestart", (e) => e.preventDefault(), { signal: life.signal });
+    // (where the map is the whole page, its buttons and credits stand above a phone's own bars: what they cover of the element, or the safe area)
+    const bars = () => {
+      const v = window.visualViewport, under = v && v.scale === 1 ? Math.max(0, this.getBoundingClientRect().bottom - v.offsetTop - v.height) : 0;
+      this.style.setProperty("--low", inPage() ? "0px" : `max(${under.toFixed(1)}px, env(safe-area-inset-bottom, 0px))`);
+    };
+    for (const type of ["resize", "scroll"]) window.visualViewport?.addEventListener(type, bars, { signal: life.signal });
+    const begin = (renderer) => {         // the map on `renderer`'s canvas: at the start, and again after the graphics were lost
+      const turn = new Lifetime(), canvas = this.canvas = renderer.canvas;
+      life.add(() => turn.end());
+      turn.add(() => renderer.destroy());
+      const pool = new ImageryPool(renderer, opened.value, () => this.view?.redraw(), { box: m.area, scale: m.tiles.scale });
+      turn.add(() => pool.stop());
+      if (urls.caps) renderer.loadCaps(urls.caps, turn.signal).then(() => this.view?.redraw()).catch((e) => { if (!turn.over) console.warn("the polar caps:", e); });
+      let shown = false;
+      const view = this.view = new MapView(canvas, renderer, pool, {
+        style: styleColours({ ...m.look, land: m.look.paper }), interactive, onResize: () => { touch(); bars(); fit(); }, meter: this.meter, page,
+        onFrame: (f, p) => {
+          overlay(f, storyClock(player, m));
+          ui.update();
+          if (shown || (!p.drawn && p.loading)) return;     // (the poster stays until some tiles are drawn)
+          shown = true;
+          this.timing.map ??= performance.now() - t0;
+          canvas.classList.add("on");
+          this.poster.setAttribute("aria-hidden", "true");
+        },
+      });
+      turn.add(() => view.stop());
+      touch();
+      view.setHand(hand ?? fresh(canvas.clientWidth, canvas.clientHeight), player);
+      view.resize();
+      view.redraw();
+      watchLost(renderer, () => { if (!turn.over) again(turn).catch((e) => { if (!life.over) { console.warn(e); still(); } }); });
+    };
+    // The browser took the graphics away (a phone does while the tab is in the background) or WebGPU failed at its work: the poster,
+    // and once the page is seen the same map, where it was, drawn anew by WebGL 2. Lost over and over, it stays the poster.
+    let losses = 0;
+    const still = () => {
+      this.canvas.hidden = true;
+      this.note.textContent = "This is a still picture. To move the map again, reload the page.";
+    };
+    const again = async (turn) => {
+      const old = this.canvas, held = this.shadowRoot.activeElement === old;
+      turn.end();
+      old.classList.remove("on");
+      this.poster.removeAttribute("aria-hidden");
+      losses += 1;
+      setTimeout(() => { losses -= 1; }, 60000);
+      if (losses > 3) return still();
+      while (document.hidden) await new Promise((ok) => document.addEventListener("visibilitychange", ok, { once: true }));
+      if (life.over) return;
+      const renderer = await makeRenderer(old, m.tiles.tileSize, true);
+      if (life.over) return renderer.destroy();
+      begin(renderer);
+      if (held) this.canvas.focus({ preventScroll: true });
+    };
+    // (a page that comes back to the front may have an empty canvas, though its graphics were kept)
+    document.addEventListener("visibilitychange", () => this.view?.redraw(), { signal: life.signal });
+    begin(made.value);
     ui.show();
-    this.view.resize();
-    this.view.redraw();
   }
 
   /** Markers as buttons over the map, and the routes on a canvas over it: a function that places them for a frame. */
   overlay(m) {
-    const { canvas } = this, layer = this.shadowRoot.querySelector(".markers"), routes = this.shadowRoot.querySelector("canvas.routes");
+    const layer = this.shadowRoot.querySelector(".markers"), routes = this.shadowRoot.querySelector("canvas.routes");
     const ctx = routes.getContext("2d");
     routes.hidden = !m.routes.length;
     const close = (except) => { for (const x of layer.querySelectorAll(".info")) if (x.parentNode !== except) { x.hidden = true; x.previousSibling.setAttribute("aria-expanded", "false"); } };
@@ -199,7 +236,7 @@ class MapViewer extends HTMLElement {
     // (`time`: the story's clock; a marker or route with a track is on at its times, as in the app: faded and grown in, a route
     // drawn on. With no story the clock stays at 0)
     return (f, time = 0) => {
-      const dpr = f.width / canvas.clientWidth;
+      const dpr = f.width / this.canvas.clientWidth;
       m.markers.forEach((k, i) => {
         const p = markerPlace(f, k, dpr), look = trackLook(k.track, "marker", time);
         const show = p.show && look.opacity > 0;

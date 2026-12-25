@@ -149,7 +149,7 @@ export function readManifest(json) {
   check(SPEC, json, "", errors);
   if (!errors.length) relations(json, errors);
   if (errors.length) return { ok: false, errors };
-  const m = structuredClone(json);
+  const m = JSON.parse(JSON.stringify(json));
   return {
     ok: true,
     manifest: {

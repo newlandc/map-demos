@@ -2,6 +2,7 @@
 // that none is outside its folder), the manifest read with a sentence for each way it can fail, the credit list with safe
 // links, whether the browser can draw, and the hand's limits from the manifest.
 import { Easing } from "./Easing.js";
+import { inflateGzip } from "./Inflate.js";
 import { MapFrame } from "./MapFrame.js";
 import { MapZoom } from "./MapZoom.js";
 import { readManifest, VERSION } from "./Manifest.js";
@@ -67,8 +68,11 @@ export const creditLine = (items) => items.map((i) => i.text).join(" · ");
  */
 export const storyClock = (player, m) => player?.time ?? m.time ?? 0;
 
-/** Whether this browser will be asked to draw: it has WebGPU and the embedder has not switched it off (the `no-webgpu` attribute). */
-export const canDraw = (nav, switchedOff) => !switchedOff && !!nav?.gpu;
+/** Whether this browser will be asked to draw: it has WebGPU or WebGL 2, and the embedder has not asked for the still picture (the `no-webgpu` attribute). */
+export const canDraw = (win, switchedOff) => !switchedOff && !!(win.navigator?.gpu || win.WebGL2RenderingContext);
+
+/** Whether the visitor's main pointer is a finger: a phone or a tablet, which has less memory for the map. */
+export const onTouch = () => matchMedia("(pointer: coarse)").matches;
 
 export const NO_GPU = "This browser can’t show the moving map, so this is a still picture. Try a newer browser.";
 export const NO_TILES = "This map’s pictures couldn’t be loaded. Check that the whole folder was uploaded, including tiles.pmtiles.";
@@ -183,6 +187,7 @@ export const rangeReader = (url, signal, get = fetch) => {
 
 /** The bytes of a gzip, refused past `max` (the largest real directory or tile is far under it: a few hundred bytes of gzip can be gigabytes). */
 export async function gunzip(b, max = 64 * 2 ** 20) {
+  if (!globalThis.DecompressionStream) return inflateGzip(b, max, () => { throw new TooBig(`a gzip that grows past ${max} bytes`); });
   return collect(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip")).getReader(), max, "a gzip that");
 }
 
@@ -200,9 +205,9 @@ export class Lifetime {
   }
 }
 
-/** Calls `onLost` when the GPU is lost or taken away; not when it was destroyed on purpose (the element's own teardown). */
-export function watchLost(device, onLost) {
-  device.lost.then((info) => { if (info?.reason !== "destroyed") onLost(info); });
+/** Calls `onLost` when a renderer's GPU is lost, taken away or fails; not when it was destroyed on purpose (the element's own teardown). */
+export function watchLost(renderer, onLost) {
+  renderer.lost.then((info) => { if (info?.reason !== "destroyed") onLost(info); });
 }
 
 /**

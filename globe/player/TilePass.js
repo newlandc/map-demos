@@ -144,6 +144,24 @@ export function prepare(frame, plan, { found, gone = () => false, now, minZoom =
 
 const CAP_PIECES = capPieces();
 
+/**
+ * How many tiles the GPU keeps, by a tile's side in pixels (a frame needs as many whatever their pixels: the split rule is by size
+ * on the screen): 256 of 256 px (89 MB with their mipmaps), 128 of 512 (179 MB) or 44 of 1024 (246 MB). A phone or tablet
+ * (`touch`) has a smaller screen and less memory: 128 (45 MB), 64 (89 MB) or 32 (179 MB).
+ * shortcut: one texture array, within WebGPU's and WebGL 2's least limit of 256 layers; a view needing more wants the app's pages.
+ */
+export const slotsFor = (tile, touch) => (touch ? (tile > 512 ? 32 : tile > 256 ? 64 : 128) : tile > 512 ? 44 : tile > 256 ? 128 : 256);
+
+/** A tile's 16 x 16 squares as triangles of its 17 x 17 vertices. */
+export const GRID = [];
+for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) { const a = r * 17 + c; GRID.push(a, a + 1, a + 17, a + 1, a + 18, a + 17); }
+
+/** A flat map's outline as a fan of triangles from its middle (MapRenderer.outlineFan): x, y, x, y… */
+export function outlineFan(frame) {
+  const ring = frame.outline();
+  return ring.flatMap((a, i) => { const b = ring[(i + 1) % ring.length]; return [0, 0, a.x, a.y, b.x, b.y]; });
+}
+
 /** An instance's size in the storage buffer (Shaders.js's struct Tile): 44 four-byte words. */
 export const TILE_WORDS = 44;
 

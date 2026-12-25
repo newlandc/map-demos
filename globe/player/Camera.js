@@ -274,7 +274,7 @@ export class Camera {
   coast(trail, now, w, h) {
     const last = trail[trail.length - 1];
     if (!(trail.length >= 2 && now - last.time <= Camera.flingIdle && !this.reduceMotion)) return;
-    const first = trail.findLast((p) => p.time <= now - Camera.flingWindow) ?? trail[0];
+    const first = trail.filter((p) => p.time <= now - Camera.flingWindow).pop() ?? trail[0];
     const dt = last.time - first.time;
     if (!(dt >= 0.01)) return;
     let v = { lon: wrap(last.lon - first.lon) / dt, lat: (last.lat - first.lat) / dt };
